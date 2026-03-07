@@ -12,6 +12,7 @@ __pycache__/
 *.iml
 
 # Data
+data_clean/
 data_raw/
 data_processed/
 data_final/
