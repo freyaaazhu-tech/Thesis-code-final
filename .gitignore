@@ -9,8 +9,10 @@ __pycache__/
 
 # PyCharm
 .idea/
+*.iml
 
 # Data
+data_clean/
 data_raw/
 data_processed/
 data_final/
