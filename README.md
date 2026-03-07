@@ -24,6 +24,7 @@ The objective is to construct a reproducible spatial-panel framework for drought
 ```
 Drought_Subsidence_Thesis/
 │
+├── data_clean/            # Raw data (NOT tracked by Git)
 ├── data_raw/              # Raw data (NOT tracked by Git)
 ├── data_processed/        # Intermediate datasets (NOT tracked)
 ├── data_final/            # Final panel dataset (NOT tracked)
