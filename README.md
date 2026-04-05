@@ -32,10 +32,15 @@ Drought_Subsidence_Thesis/
 ├── scripts/               # Reproducible data pipeline
 │   ├── 01_prepare_shapefile.py
 │   ├── 02_process_climate.py
-│   ├── 03_process_subsidence.py
-│   ├── 04_build_exposure.py
-│   ├── 05_merge_panel.py
-│   ├── 06_model.py
+│   ├── 03.1_pre_process_subsidence.py
+│   ├── 03.2_combine_subsidence_lau_year.py
+│   ├── 03.3_subsidence_descriptive_stats.py
+│   ├── 03.4_plot_subsidence_maps.py
+│   ├── 03.5_identify_subsidence_hotspots.py
+│   ├── 04_process_soil.py
+│   ├── 05_build_exposure.py
+│   ├── 06_merge_panel.py
+│   ├── 07_model.py
 │
 ├── notebooks/             # Exploratory analysis only
 ├── outputs/               # Figures, regression tables
@@ -152,12 +157,17 @@ feature/* → dev → main
 
 ## 7. Research Pipeline (Conceptual)
 
-1. Standardize municipality shapefile
-2. Process climate indicators
-3. Aggregate subsidence raster to municipality level
-4. Construct exposure proxies
-5. Build spatial panel dataset
-6. Run econometric models
+1. Standardize municipality shapefile (LAU boundaries, CRS alignment)
+2. Process climate indicators (ERA5 → municipality-level drought indices)
+3. Process subsidence data (EGMS)
+   - Pre-processing and quality filtering
+   - Spatial aggregation to municipality level
+   - Descriptive statistics and visualization
+   - Hotspot identification
+4. Process soil susceptibility (clay content → municipality-level)
+5. Construct exposure proxies (building stock × house prices)
+6. Build spatial panel dataset (municipality × year, 2016–2023)
+7. Run econometric / risk modeling
 
 ---
 
