@@ -22,3 +22,7 @@ data_final/
 
 # OS
 .DS_Store.idea/
+
+.DS_Store
+outputs/
+.idea/
