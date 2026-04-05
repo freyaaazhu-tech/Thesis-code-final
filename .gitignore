@@ -21,4 +21,8 @@ data_final/
 .ipynb_checkpoints/
 
 # OS
+.DS_Store.idea/
+
 .DS_Store
+outputs/
+.idea/
