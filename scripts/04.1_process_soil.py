@@ -27,14 +27,10 @@ LAU_ID_CANDIDATES = ["LAU_ID", "LAU_ID_1", "GISCO_ID", "NISCODE", "INS"]
 
 
 def find_lau_id_column(gdf: gpd.GeoDataFrame) -> str:
-    """Return the first plausible municipality id column."""
-    for col in LAU_ID_CANDIDATES:
-        if col in gdf.columns:
-            return col
-    raise ValueError(
-        "Could not find a municipality ID column. "
-        f"Checked: {', '.join(LAU_ID_CANDIDATES)}"
-    )
+    """Return the municipality id column (force GISCO_ID)."""
+    if "GISCO_ID" in gdf.columns:
+        return "GISCO_ID"
+    raise ValueError("GISCO_ID column not found in LAU shapefile.")
 
 
 def find_country_column(gdf: gpd.GeoDataFrame) -> str | None:
@@ -88,8 +84,8 @@ def load_lau() -> tuple[gpd.GeoDataFrame, str]:
     lau_id_col = find_lau_id_column(lau)
 
     lau = lau[[lau_id_col, "geometry"]].copy()
-    lau = lau.rename(columns={lau_id_col: "LAU_ID"})
-    lau["LAU_ID"] = lau["LAU_ID"].astype(str)
+    lau = lau.rename(columns={lau_id_col: "GISCO_ID"})
+    lau["GISCO_ID"] = lau["GISCO_ID"].astype(str)
 
     if lau.crs is None:
         raise ValueError("LAU shapefile has no CRS defined.")
@@ -170,7 +166,7 @@ def main() -> None:
 
     soil = pd.concat(
         [
-            lau[["LAU_ID"]].reset_index(drop=True),
+            lau[["GISCO_ID"]].reset_index(drop=True),
             clay_df.reset_index(drop=True),
             awc_df.reset_index(drop=True),
         ],
@@ -213,7 +209,7 @@ def main() -> None:
         soil.loc[
             soil["soil_low_pixel_support"],
             [
-                "LAU_ID",
+                "GISCO_ID",
                 "clay_n_pixels",
                 "awc_n_pixels",
                 "clay_mean",
