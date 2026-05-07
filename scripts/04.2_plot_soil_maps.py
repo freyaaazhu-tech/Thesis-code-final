@@ -33,16 +33,16 @@ SOIL_COLUMNS = [
 ]
 
 # Plot settings
-DPI = 300
-FIGSIZE_MAP = (7.2, 8.6)
-FIGSIZE_HIST = (12, 3.5)
-FIGSIZE_SCATTER = (6.5, 5.5)
-FIGSIZE_PANEL = (12.5, 11.0)
+DPI = 450
+FIGSIZE_MAP = (9.5, 11.2)
+FIGSIZE_HIST = (15, 4.8)
+FIGSIZE_SCATTER = (8.5, 7.0)
+FIGSIZE_PANEL = (16.0, 14.0)
 N_BINS = 30
 FONT_FAMILY = "DejaVu Sans"
-TITLE_SIZE = 12
-LABEL_SIZE = 10
-TICK_SIZE = 9
+TITLE_SIZE = 18
+LABEL_SIZE = 14
+TICK_SIZE = 12
 BORDER_COLOR = "#d9d9d9"
 MISSING_COLOR = "#f2f2f2"
 LOW_SUPPORT_COLOR = "#4d4d4d"
@@ -222,7 +222,7 @@ def draw_soil_map(
             ax=ax,
             color=MISSING_COLOR,
             edgecolor=BORDER_COLOR,
-            linewidth=0.18,
+            linewidth=0.10,
         )
 
     plotted = gdf.loc[~missing_mask].plot(
@@ -232,14 +232,14 @@ def draw_soil_map(
         vmin=vmin,
         vmax=vmax,
         edgecolor=BORDER_COLOR,
-        linewidth=0.18,
+        linewidth=0.10,
         legend=legend,
         legend_kwds={
-            "shrink": 0.74,
+            "shrink": 0.82,
             "label": legend_label,
             "orientation": "horizontal",
-            "pad": 0.02,
-            "fraction": 0.045,
+            "pad": 0.018,
+            "fraction": 0.040,
         } if legend else None,
     )
 
@@ -247,11 +247,12 @@ def draw_soil_map(
         gdf.loc[low_support_mask].boundary.plot(
             ax=ax,
             color=LOW_SUPPORT_COLOR,
-            linewidth=0.28,
+            linewidth=0.18,
             alpha=0.9,
         )
 
-    ax.set_title(title, fontsize=TITLE_SIZE, pad=8)
+    # Title removed for thesis layout consistency
+    # ax.set_title(title, fontsize=TITLE_SIZE, pad=8)
     ax.set_axis_off()
 
     if legend:
@@ -272,14 +273,16 @@ def plot_histograms(df: pd.DataFrame) -> None:
     for ax, col, title in zip(axes, cols, titles):
         s = pd.to_numeric(df[col], errors="coerce").dropna()
         ax.hist(s, bins=N_BINS, color="#9fb7cc", edgecolor="white", linewidth=0.6)
-        ax.set_title(title, fontsize=11)
+        # Subplot title removed
+        # ax.set_title(title, fontsize=15)
         ax.set_xlabel(col)
         ax.set_ylabel("Count")
         ax.grid(alpha=0.15, linewidth=0.5)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    fig.suptitle("Distribution of municipality-level soil indicators", fontsize=12, y=1.02)
+    # Figure title removed
+    # fig.suptitle("Distribution of municipality-level soil indicators", fontsize=20, y=1.03)
     fig.tight_layout()
     _save_figure(fig, "soil_histograms")
 
@@ -298,7 +301,7 @@ def plot_scatter(df: pd.DataFrame) -> None:
         regular["clay_mean"],
         regular["awc_mean"],
         alpha=0.7,
-        s=20,
+        s=32,
         color="#7f9db9",
         label="Standard support",
     )
@@ -308,13 +311,14 @@ def plot_scatter(df: pd.DataFrame) -> None:
             flagged["clay_mean"],
             flagged["awc_mean"],
             alpha=0.9,
-            s=28,
+            s=42,
             color=LOW_SUPPORT_COLOR,
             marker="x",
             label="Low pixel support",
         )
 
-    ax.set_title("Clay mean vs AWC mean", fontsize=TITLE_SIZE)
+    # Scatter title removed
+    # ax.set_title("Clay mean vs AWC mean", fontsize=TITLE_SIZE)
     ax.set_xlabel("clay_mean")
     ax.set_ylabel("awc_mean")
     ax.grid(alpha=0.15, linewidth=0.5)
@@ -370,7 +374,7 @@ def plot_soil_panel(gdf: gpd.GeoDataFrame) -> None:
         ax=ax4,
         cmap=mcolors.ListedColormap(["#f2f2f2", "#4d4d4d"]),
         edgecolor=BORDER_COLOR,
-        linewidth=0.18,
+        linewidth=0.10,
         legend=True,
         legend_kwds={
             "orientation": "horizontal",
@@ -380,7 +384,8 @@ def plot_soil_panel(gdf: gpd.GeoDataFrame) -> None:
         },
     )
 
-    ax4.set_title("Low pixel support (data quality)", fontsize=TITLE_SIZE, pad=8)
+    # Panel title removed
+    # ax4.set_title("Low pixel support (data quality)", fontsize=TITLE_SIZE, pad=8)
     ax4.set_axis_off()
 
     # Clean legend labels if a standard axes legend exists.
@@ -398,7 +403,8 @@ def plot_soil_panel(gdf: gpd.GeoDataFrame) -> None:
         cax.set_xticklabels(["No", "Yes"])
         cax.tick_params(labelsize=TICK_SIZE, length=2)
 
-    fig.suptitle("Municipality-level soil susceptibility indicators", fontsize=TITLE_SIZE + 1, y=0.98)
+    # Figure title removed
+    # fig.suptitle("Municipality-level soil susceptibility indicators", fontsize=TITLE_SIZE + 3, y=0.985)
     fig.tight_layout()
     _save_figure(fig, "soil_map_panel_2x2")
 

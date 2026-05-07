@@ -14,6 +14,12 @@ def main():
     output_panel = output_dir / "subsidence_maps_panel_2016_2023.png"
     output_mean = output_dir / "subsidence_map_mean_2016_2023.png"
 
+    # Figure settings for thesis export
+    output_dpi = 350
+    year_title_fontsize = 18
+    colorbar_label_fontsize = 15
+    colorbar_tick_fontsize = 13
+
     gdf = gpd.read_file(input_gpkg)
     years = sorted(gdf["YEAR"].unique())
 
@@ -46,9 +52,11 @@ def main():
     norm = TwoSlopeNorm(vmin=vmin, vcenter=0, vmax=vmax)
 
     # =========================
-    # 1. 2x4 年度 panel 图
+    # 1. 4x2 年度 panel 图
+    #    A vertical layout fits Belgium's map shape better
+    #    and avoids making each municipality map look small.
     # =========================
-    fig, axes = plt.subplots(2, 4, figsize=(20, 11))
+    fig, axes = plt.subplots(4, 2, figsize=(12, 20))
     axes = axes.flatten()
 
     for i, year in enumerate(years):
@@ -59,36 +67,33 @@ def main():
             column="annual_disp_mm_mean",
             cmap=cmap,
             norm=norm,
-            linewidth=0.05,
+            linewidth=0.08,
             edgecolor="lightgrey",
             ax=ax,
         )
 
-        ax.set_title(str(year), fontsize=12)
+        ax.set_title(str(year), fontsize=year_title_fontsize)
         ax.axis("off")
+        ax.margins(0)
 
     fig.subplots_adjust(
-        left=0.03,
-        right=0.97,
-        top=0.90,
-        bottom=0.14,
-        wspace=0.08,
-        hspace=0.12
+        left=0.04,
+        right=0.96,
+        top=0.98,
+        bottom=0.07,
+        wspace=0.00,
+        hspace=0.05
     )
 
-    cbar_ax = fig.add_axes([0.33, 0.08, 0.28, 0.02])
+    cbar_ax = fig.add_axes([0.18, 0.035, 0.64, 0.018])
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
 
     cbar = fig.colorbar(sm, cax=cbar_ax, orientation="horizontal")
-    cbar.set_label("Ground displacement (mm/year)", fontsize=11)
+    cbar.set_label("Ground displacement (mm/year)", fontsize=colorbar_label_fontsize)
+    cbar.ax.tick_params(labelsize=colorbar_tick_fontsize)
 
-    fig.suptitle(
-        "Municipality-level Ground Subsidence in Belgium (2016–2023)",
-        fontsize=16
-    )
-
-    plt.savefig(output_panel, dpi=300, bbox_inches="tight")
+    plt.savefig(output_panel, dpi=output_dpi, bbox_inches="tight")
     plt.close()
 
     print("Saved panel figure:", output_panel)
@@ -117,16 +122,13 @@ def main():
         column="annual_disp_mm_mean",
         cmap=cmap,
         norm=norm,
-        linewidth=0.05,
+        linewidth=0.08,
         edgecolor="lightgrey",
         ax=ax,
     )
 
-    ax.set_title(
-        "Mean Municipality-level Ground Subsidence in Belgium (2016–2023)",
-        fontsize=14
-    )
     ax.axis("off")
+    ax.margins(0)
 
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
@@ -135,12 +137,14 @@ def main():
         sm,
         ax=ax,
         orientation="horizontal",
-        fraction=0.04,
-        pad=0.03
+        fraction=0.035,
+        pad=0.015,
+        shrink=0.80
     )
-    cbar.set_label("Mean ground displacement (mm/year)", fontsize=11)
+    cbar.set_label("Mean ground displacement (mm/year)", fontsize=colorbar_label_fontsize)
+    cbar.ax.tick_params(labelsize=colorbar_tick_fontsize)
 
-    plt.savefig(output_mean, dpi=300, bbox_inches="tight")
+    plt.savefig(output_mean, dpi=output_dpi, bbox_inches="tight")
     plt.close()
 
     print("Saved mean map:", output_mean)
