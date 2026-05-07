@@ -8,7 +8,7 @@ import svgwrite
 # ------------------------------------------------------------
 
 W, H = 1400, 700
-dwg = svgwrite.Drawing("thesis_framework.svg", size=(W, H))
+dwg = svgwrite.Drawing("../outputs/thesis_framework.svg", size=(W, H))
 
 # ---------- Colors ----------
 BG = "#ffffff"
