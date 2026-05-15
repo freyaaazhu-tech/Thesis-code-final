@@ -1,0 +1,13 @@
+pandas
+numpy
+geopandas
+matplotlib
+xarray
+cfgrib
+shapely
+scikit-learn
+statsmodels
+linearmodels
+scipy
+openpyxl
+pyarrow
