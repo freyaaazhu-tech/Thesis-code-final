@@ -41,12 +41,14 @@ The workflow includes:
 
 ## 2. Folder structure
 
+
 ```text
 Thesis_Code_Wang_Zhu/
 │
 ├── README.md
 ├── requirements.txt
 │
+├── 00_shape_files/
 ├── 01_climate_data/
 ├── 02_property_data/
 ├── 03_subsidence_data/
@@ -55,6 +57,17 @@ Thesis_Code_Wang_Zhu/
 ├── 06_stage2_subsidence_prices/
 └── 07_stage3_pressure_prices/
 ```
+
+### `00_shape_files`
+
+This folder contains the code for preparing the Belgian municipality boundary layer used as the common spatial reference throughout the analysis.
+
+Main tasks:
+- load the Eurostat GISCO LAU boundary file;
+- filter the LAU layer to Belgian municipalities;
+- standardise the coordinate reference system;
+- export the prepared municipality layer for later spatial aggregation and mapping steps.
+
 
 ### `01_climate_data`
 
@@ -237,5 +250,6 @@ The analysis was conducted in Python. Main packages include:
 - openpyxl
 - pyarrow
 - jupyter
+- rasterstats
 
 A separate `requirements.txt` file provides the main package list.
