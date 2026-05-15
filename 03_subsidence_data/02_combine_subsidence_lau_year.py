@@ -93,7 +93,7 @@ if __name__ == "__main__":
 import pandas as pd
 
 df = pd.read_csv(
-    "/Users/calvinxywang/PycharmProjects/Drought_Subsidence_Thesis/data_clean/subsidence_panel_2016_2023.csv"
+    "/data_clean/subsidence_panel_2016_2023.csv"
 )
 
 # 检查 municipality 和年份数量

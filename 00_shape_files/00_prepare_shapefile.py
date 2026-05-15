@@ -1,4 +1,4 @@
-"""01_prepare_shapefile.py
+"""00_prepare_shapefile.py
 
 Purpose
 - Standardize the Belgium municipality boundary layer used throughout the thesis pipeline.
@@ -15,10 +15,10 @@ Outputs
 
 Run
 - From project root (recommended):
-    python scripts/01_prepare_shapefile.py
+    python scripts/00_prepare_shapefile.py
 
 - With explicit paths:
-    python scripts/01_prepare_shapefile.py --input path/to/file.shp --output data_processed/municipality_3035.gpkg
+    python scripts/00_prepare_shapefile.py --input path/to/file.shp --output data_processed/municipality_3035.gpkg
 """
 
 from __future__ import annotations
