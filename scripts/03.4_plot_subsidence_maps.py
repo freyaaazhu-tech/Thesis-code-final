@@ -52,14 +52,14 @@ def main():
     norm = TwoSlopeNorm(vmin=vmin, vcenter=0, vmax=vmax)
 
     # =========================
-    # 1. 4x2 年度 panel 图
-    #    A vertical layout fits Belgium's map shape better
-    #    and avoids making each municipality map look small.
+    # 1. 2x4 年度 panel 图
+    #    Horizontal layout for thesis placement.
     # =========================
-    fig, axes = plt.subplots(4, 2, figsize=(12, 20))
+    nrows, ncols = 2, 4
+    fig, axes = plt.subplots(nrows, ncols, figsize=(18, 9))
     axes = axes.flatten()
 
-    for i, year in enumerate(years):
+    for i, year in enumerate(years[: nrows * ncols]):
         ax = axes[i]
         gdf_year = gdf[gdf["YEAR"] == year]
 
@@ -76,16 +76,19 @@ def main():
         ax.axis("off")
         ax.margins(0)
 
+    for ax in axes[len(years[: nrows * ncols]):]:
+        ax.axis("off")
+
     fig.subplots_adjust(
-        left=0.04,
-        right=0.96,
-        top=0.98,
-        bottom=0.07,
-        wspace=0.00,
-        hspace=0.05
+        left=0.025,
+        right=0.975,
+        top=0.96,
+        bottom=0.12,
+        wspace=0.02,
+        hspace=0.08
     )
 
-    cbar_ax = fig.add_axes([0.18, 0.035, 0.64, 0.018])
+    cbar_ax = fig.add_axes([0.24, 0.055, 0.52, 0.025])
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
 

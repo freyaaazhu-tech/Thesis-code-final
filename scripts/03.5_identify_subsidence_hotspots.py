@@ -23,6 +23,14 @@ def main():
     output_map_mean = output_dir / "hotspot_mean_gradient.png"
     output_map_persistent = output_dir / "hotspot_persistent_gradient.png"
 
+    # Figure settings for thesis-ready side-by-side placement
+    FIGSIZE = (6.0, 6.0)   # square frame for identical side-by-side thesis figures
+    OUTPUT_DPI = 450       # ppi/dpi for exported PNG files
+    LEGEND_FONTSIZE = 10
+    LEGEND_TITLE_FONTSIZE = 11
+    MAP_AX_POSITION = [0.02, 0.12, 0.96, 0.95]
+    LEGEND_ANCHOR = (0.02, 0.02)
+
     # =========================
     # 读取数据
     # =========================
@@ -160,7 +168,10 @@ def main():
     # =========================
     # 3. Mean hotspot map
     # =========================
-    fig, ax = plt.subplots(figsize=(8, 10))
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    ax.set_position(MAP_AX_POSITION)
+    ax.set_anchor("C")
 
     map_mean.plot(
         column="hotspot_mean_class",
@@ -170,20 +181,35 @@ def main():
         ax=ax
     )
 
-    ax.set_title(
-        "Subsidence Hotspots by Mean Ground Displacement (2016–2023)",
-        fontsize=14
-    )
+    xmin, ymin, xmax, ymax = map_mean.total_bounds
+    xpad = (xmax - xmin) * 0.015
+    ypad = (ymax - ymin) * 0.015
+    ax.set_xlim(xmin - xpad, xmax + xpad)
+    ax.set_ylim(ymin - ypad, ymax + ypad)
+    ax.margins(0)
     ax.axis("off")
 
-    ax.legend(
+    legend = fig.legend(
         handles=mean_legend,
         loc="lower left",
+        bbox_to_anchor=LEGEND_ANCHOR,
         frameon=False,
-        title="Mean subsidence classification"
+        title="Mean subsidence classification",
+        fontsize=LEGEND_FONTSIZE,
+        title_fontsize=LEGEND_TITLE_FONTSIZE,
+        handlelength=1.6,
+        handleheight=0.8,
+        labelspacing=0.55,
+        borderaxespad=0.0
     )
+    legend._legend_box.align = "left"
 
-    plt.savefig(output_map_mean, dpi=300, bbox_inches="tight")
+    plt.savefig(
+        output_map_mean,
+        dpi=OUTPUT_DPI,
+        bbox_inches=None,
+        facecolor="white"
+    )
     plt.close()
 
     print("Saved mean hotspot map:", output_map_mean)
@@ -191,7 +217,10 @@ def main():
     # =========================
     # 4. Persistent hotspot map
     # =========================
-    fig, ax = plt.subplots(figsize=(8, 10))
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    ax.set_position(MAP_AX_POSITION)
+    ax.set_anchor("C")
 
     map_persistent.plot(
         column="hotspot_persistent_class",
@@ -201,20 +230,35 @@ def main():
         ax=ax
     )
 
-    ax.set_title(
-        "Persistent Subsidence Hotspots (2016–2023)",
-        fontsize=14
-    )
+    xmin, ymin, xmax, ymax = map_persistent.total_bounds
+    xpad = (xmax - xmin) * 0.015
+    ypad = (ymax - ymin) * 0.015
+    ax.set_xlim(xmin - xpad, xmax + xpad)
+    ax.set_ylim(ymin - ypad, ymax + ypad)
+    ax.margins(0)
     ax.axis("off")
 
-    ax.legend(
+    legend = fig.legend(
         handles=persistent_legend,
         loc="lower left",
+        bbox_to_anchor=LEGEND_ANCHOR,
         frameon=False,
-        title="Persistence of subsidence"
+        title="Persistence of subsidence",
+        fontsize=LEGEND_FONTSIZE,
+        title_fontsize=LEGEND_TITLE_FONTSIZE,
+        handlelength=1.6,
+        handleheight=0.8,
+        labelspacing=0.55,
+        borderaxespad=0.0
     )
+    legend._legend_box.align = "left"
 
-    plt.savefig(output_map_persistent, dpi=300, bbox_inches="tight")
+    plt.savefig(
+        output_map_persistent,
+        dpi=OUTPUT_DPI,
+        bbox_inches=None,
+        facecolor="white"
+    )
     plt.close()
 
     print("Saved persistent hotspot map:", output_map_persistent)
