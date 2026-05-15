@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Conda
+.env
+.conda
+*.yml
+
+# PyCharm
+.idea/
+*.iml
+
+# Data
+data_clean/
+data_raw/
+data_processed/
+data_final/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store.idea/
+
+.DS_Store
+outputs/
+.idea/
