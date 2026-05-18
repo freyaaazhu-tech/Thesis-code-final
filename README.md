@@ -1,8 +1,8 @@
-# Drought Subsidence Thesis Code
+# Drought Subsidence Thesis Repository
 
-This folder contains the code used for the master thesis:
+This repository contains the code and LaTeX source files used for the master thesis:
 
-**Spatial patterns of drought-related subsidence risk in Belgium**
+**Spatial Patterns of Drought-Related Subsidence Risk in Belgium**
 
 Authors:
 - Calvin-Xinyu Wang
@@ -17,7 +17,7 @@ KU Leuven
 
 This thesis investigates the spatial patterns of drought-related subsidence risk in Belgium. The empirical analysis combines climate data, ground-motion observations, soil susceptibility measures, and municipality-level property-market data.
 
-The code documents the workflow used to construct the datasets, descriptive statistics, figures, and empirical results reported in the thesis.
+The repository documents the workflow used to construct the datasets, descriptive statistics, figures, empirical results, and final thesis manuscript.
 
 The analysis uses:
 
@@ -35,15 +35,15 @@ The workflow includes:
 4. soil-susceptibility processing;
 5. Stage 1: drought indicators and observed subsidence risk;
 6. Stage 2: observed subsidence risk and property prices;
-7. Stage 3: predicted subsidence pressure and property prices.
+7. Stage 3: predicted subsidence pressure and property prices;
+8. LaTeX preparation of the final thesis manuscript.
 
 ---
 
 ## 2. Folder structure
 
-
 ```text
-Thesis_Code_Wang_Zhu/
+Repository root/
 │
 ├── README.md
 ├── requirements.txt
@@ -55,16 +55,20 @@ Thesis_Code_Wang_Zhu/
 ├── 04_soil_data/
 ├── 05_stage1_drought_subsidence/
 ├── 06_stage2_subsidence_prices/
-└── 07_stage3_pressure_prices/
+├── 07_stage3_pressure_prices/
+└── 08_MThesis_latex/
 ```
 
 ### `00_shape_files`
 
 This folder contains the code for preparing the Belgian municipality boundary layer used as the common spatial reference throughout the analysis.
 
+Important note:
+- The original shapefile inputs require preliminary processing in QGIS before running the Python scripts. This includes checking the source layer, selecting the relevant Belgian LAU boundaries, verifying the coordinate reference system, and exporting a clean local shapefile or GeoPackage for use in the code.
+
 Main tasks:
-- load the Eurostat GISCO LAU boundary file;
-- filter the LAU layer to Belgian municipalities;
+- load the QGIS-preprocessed Eurostat GISCO LAU boundary file;
+- filter the LAU layer to Belgian municipalities, if not already filtered during preprocessing;
 - standardise the coordinate reference system;
 - export the prepared municipality layer for later spatial aggregation and mapping steps.
 
@@ -104,9 +108,12 @@ Related thesis sections:
 
 This folder contains the code for preparing and describing the EGMS ground-motion data.
 
+Important note:
+- The raw EGMS subsidence files require preliminary processing in QGIS before running the Python scripts. The scripts assume that the relevant ground-motion files have already been checked, spatially prepared, and exported into a local format suitable for Python-based processing.
+
 Main tasks:
-- process European Ground Motion Service observations;
-- aggregate point-level ground-motion information to the municipality-year level;
+- load the QGIS-preprocessed European Ground Motion Service observations;
+- aggregate point-level or raster-based ground-motion information to the municipality-year level;
 - construct signed ground-motion and recoded subsidence-risk measures;
 - generate subsidence descriptive statistics and maps.
 
@@ -179,6 +186,19 @@ Related thesis sections:
 - Table 13
 - Appendix Tables A4–A6
 
+### `08_MThesis_latex`
+
+This folder contains the LaTeX source files for the thesis manuscript.
+
+Main files:
+
+- `main.tex`: main LaTeX document;
+- `refs.bib`: bibliography file;
+- `charts/`: figures exported from the empirical analysis;
+- KU Leuven logos and other manuscript-related image files.
+
+The LaTeX folder is included to document the final writing and reporting stage of the thesis. The figures in this folder are mainly generated from the earlier analysis folders and inserted into the final manuscript.
+
 ## 3. Code format
 
 The submitted code contains both Jupyter Notebook (`.ipynb`) files and Python script (`.py`) files.
@@ -187,6 +207,7 @@ In this submission package:
 
 - `01_climate_data`, `02_property_data`, `05_stage1_drought_subsidence`, `06_stage2_subsidence_prices`, and `07_stage3_pressure_prices` mainly contain Jupyter notebooks. These files document the construction of climate indicators, descriptive statistics, regression tables, and model comparisons.
 - `03_subsidence_data` and `04_soil_data` mainly contain Python scripts. These files document the spatial processing of EGMS ground-motion data and clay-content data.
+- `08_MThesis_latex` contains the LaTeX source files used to prepare the thesis manuscript.
 
 Both file types are part of the submitted code documentation. The difference in format reflects the workflow during the thesis project: notebooks were mainly used for analysis, tables and figures, while Python scripts were mainly used for spatial data processing and reusable pipeline steps.
 
@@ -194,7 +215,7 @@ Both file types are part of the submitted code documentation. The difference in 
 
 ## 4. Data policy
 
-Raw data files are not included in this submission package because several source datasets are large external datasets.
+Raw data files are not included in this submission package because several source datasets are large external datasets. Some shapefile and subsidence inputs also require manual preprocessing in QGIS before they can be used by the Python scripts. These QGIS-preprocessed intermediate files are not included in the repository unless explicitly stated.
 
 The raw and intermediate data folders used during the project are therefore not included. Users who want to execute the full workflow need to download the relevant source data and adjust the local file paths at the beginning of the notebooks or scripts.
 
@@ -214,19 +235,41 @@ The code is provided to document the workflow used in the thesis. Because raw in
 
 The recommended workflow follows the folder numbering:
 
-1. `01_climate_data`
-2. `02_property_data`
-3. `03_subsidence_data`
-4. `04_soil_data`
-5. `05_stage1_drought_subsidence`
-6. `06_stage2_subsidence_prices`
-7. `07_stage3_pressure_prices`
+1. `00_shape_files`
+2. `01_climate_data`
+3. `02_property_data`
+4. `03_subsidence_data`
+5. `04_soil_data`
+6. `05_stage1_drought_subsidence`
+7. `06_stage2_subsidence_prices`
+8. `07_stage3_pressure_prices`
+9. `08_MThesis_latex`
 
-Some intermediate files generated in earlier folders are used as inputs in later folders.
+Before running the numbered workflow, users should first prepare the required shapefile and subsidence inputs in QGIS. The Python scripts in `00_shape_files` and `03_subsidence_data` assume that the relevant spatial inputs have already been cleaned or exported into a usable local format.
+
+Some intermediate files generated in earlier folders are used as inputs in later folders. The LaTeX manuscript folder uses figures and tables produced by the empirical workflow.
+
+## 6. LaTeX compilation note
+
+The thesis manuscript is located in:
+
+```text
+08_MThesis_latex/
+```
+
+The main file is:
+
+```text
+08_MThesis_latex/main.tex
+```
+
+To compile the thesis locally, open this folder in a LaTeX editor or use Visual Studio Code with a LaTeX extension. The manuscript relies on the local figure files stored in the same folder, especially the `charts/` subfolder.
+
+Depending on the local LaTeX installation, multiple compilation runs may be required to update cross-references, bibliography entries, tables, and figures.
 
 ---
 
-## 6. Software requirements
+## 7. Software requirements
 
 The analysis was conducted in Python. Main packages include:
 
