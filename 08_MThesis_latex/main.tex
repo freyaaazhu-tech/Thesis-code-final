@@ -199,7 +199,7 @@ No correction was made to the paper\\ after examination.}}
 {\fontsize{10}{12}\selectfont
 \justifying
 \setlength{\parindent}{0pt}
-This thesis examines drought-related subsidence risk in Belgium as a spatially differentiated process linking climate stress, local soil susceptibility, observed ground movement, and housing-market outcomes. The study constructs a municipality-year panel that combines ERA5-Land drought-related climate indicators, European Ground Motion Service observations, European Soil Data Centre clay-content data, and Statbel residential property-price information. The empirical design proceeds in three stages. First, it investigates whether drought-related indicators are associated with observed municipality-level subsidence risk during the 2016--2023 overlap period. Second, it tests whether observed subsidence risk is reflected in residential house prices, with particular attention to exposed hotspot areas. Third, it constructs a climate-based subsidence pressure indicator from climate and soil variables and applies it to the longer 2010--2024 property-price panel. The results show that drought-related subsidence risk is not evenly distributed across Belgium. Descriptive hotspot maps reveal spatial concentration in drought exposure, ground movement, and clay-based soil susceptibility. In the first empirical stage, drought-related indicators are associated with observed subsidence risk, with the clearest evidence coming from the interaction between SPI-6 and clay content. It suggests that the climate--subsidence relationship is conditioned by local soil characteristics. The property-price analysis shows weak evidence of a uniform national capitalization effect, but stronger negative price gradients in exposed hotspot municipalities. In the long panel, raw climate indicators have limited direct pricing relevance, whereas lagged and accumulated predicted subsidence pressure is negatively associated with house prices. Overall, the findings indicate that drought-related subsidence risk in Belgium is best understood as a regional vulnerability problem instead of a uniform national climate effect.
+This thesis examines drought-related subsidence risk in Belgium as a spatially differentiated process linking climate stress, local soil susceptibility, observed ground movement, and housing-market outcomes. The study constructs a municipality-year panel that combines ERA5-Land drought-related climate indicators, European Ground Motion Service observations, European Soil Data Centre clay-content data, and Statbel residential property-price information. The empirical design proceeds in three stages. First, it investigates whether drought-related indicators are associated with observed municipality-level subsidence risk during the 2016--2023 overlap period. Second, it tests whether observed subsidence risk is reflected in residential house prices, with particular attention to exposed hotspot areas. Third, it constructs a climate-based subsidence pressure indicator from climate and soil variables and applies it to the longer 2010--2024 property-price panel. The results show that drought-related subsidence risk is not evenly distributed across Belgium. Descriptive hotspot maps reveal spatial concentration in drought exposure, ground movement, and clay-based soil susceptibility. In the first empirical stage, drought-related indicators are associated with observed subsidence risk, with the clearest evidence coming from the interaction between SPI-6 and clay content. This suggests that the climate--subsidence relationship is conditioned by local soil characteristics. The property-price analysis shows weak evidence of a uniform national capitalization effect, but stronger negative price gradients in exposed hotspot municipalities. In the long panel, raw climate indicators have limited direct pricing relevance, whereas lagged and accumulated predicted subsidence pressure is negatively associated with house prices. Overall, the findings indicate that drought-related subsidence risk in Belgium is best understood as a regional vulnerability problem instead of a uniform national climate effect.
 \par}
 \end{textblock}
 
@@ -335,7 +335,7 @@ The empirical analysis is conducted at the municipality-year level. The municipa
 \begin{table}[htbp]
     \centering
     \caption{Empirical samples used in each stage}
-    \label{tab:stages_thesis}
+    \label{tab:empirical_samples}
     \bigskip
     {\scriptsize
     \setlength{\tabcolsep}{3pt}
@@ -368,7 +368,7 @@ The empirical analysis is conducted at the municipality-year level. The municipa
     \bottomrule
     \end{tabular*}
     }
-    \label{tab:empirical_samples}
+    
     
     \bigskip
     {\footnotesize\raggedright
@@ -546,7 +546,7 @@ All rolling indicators are standardized within municipality and calendar month:
 $$
 \mathrm{Index}_{i\tau}^{\left(k\right)}=\frac{X_{i\tau}^{\left(k\right)}-\mu_{i,m}(X^{\left(k\right)})}{\sigma_{i,m}(X^{\left(k\right)})}
 $$
-where \(X_{i\tau}^{(k)}\) denotes the relevant rolling variable for municipality \(i\) in month \(\tau\), and \(m\) denotes the calendar month corresponding to observation \(\tau\), and \(\mu_{i,m}\) and \(\sigma_{i,m}\) are the municipality-by-calendar-month mean and standard deviation.
+where \(X_{i\tau}^{(k)}\) denotes the relevant rolling variable for municipality \(i\) in month \(\tau\), \(m\) denotes the calendar month corresponding to observation \(\tau\), and \(\mu_{i,m}\) and \(\sigma_{i,m}\) are the municipality-by-calendar-month mean and standard deviation.
 
 The interpretation differs across indicators. Lower SPI-type, SPEI-type, and SSWI-type values indicate drier-than-usual conditions, while higher SSTI-type values indicate warmer-than-usual soil-temperature conditions. Because the indicators are standardized relative to a longer historical baseline, their means are expected to be close to zero over that baseline period. In the shorter 2016--2023 sample, however, the means may differ from zero if recent conditions were systematically drier or warmer than the historical municipality-specific seasonal norm.
 
@@ -622,7 +622,7 @@ Following the mechanism discussed in Chapter~\ref{lit:measuring_drought}, clay c
 
 \subsection*{Spatial aggregation}
 
-The raw soil data are provided as raster information and are therefore aggregated to the municipal level making it directly comparable across space and compatible with the panel structure of the study. The soil raster and municipal boundary files are first transformed to EPSG:3035. 
+The raw soil data are provided as raster information and are therefore aggregated to the municipal level so that they are directly comparable across space and compatible with the panel structure of the study. The soil raster and municipal boundary files are first transformed to EPSG:3035. 
 The raster cells are then overlaid with municipal polygons, and clay content is aggregated within each municipality.
 
 \subsection*{Variable construction}
@@ -657,7 +657,7 @@ Together, these variables provide the empirical basis for the three-stage analys
 
 \chapter{Methodology}
 
-This section explains the empirical strategy used to examine whether drought-related physical pressure can be traced through three linked layers: climate stress, subsidence risk, and property-market outcomes. The empirical strategy has one descriptive step and three econometric stages.
+This chapter explains the empirical strategy used to examine whether drought-related physical pressure can be traced through three linked layers: climate stress, subsidence risk, and property-market outcomes. The empirical strategy has one descriptive step and three econometric stages.
 
 First, the descriptive step uses hotspot analysis to document the spatial distribution of drought exposure, heat exposure, ground movement, and soil-related susceptibility across Belgian municipalities. 
 
@@ -791,9 +791,9 @@ The analysis uses municipality and year fixed effects. Municipality fixed effect
 
 Formally, the baseline specification can be written as:
 $$
-\mathrm{S u b s i d e n c e R i s k} _ { i t } = \beta \mathrm{D r o u g h t} _ { i t } + \mu _ { i } + \lambda_ { i } + \epsilon _ { i t }
+\mathrm{SubsidenceRisk}_{it} = \beta \mathrm{D r o u g h t} _ { i t } + \mu _ { i } + \lambda_t + \epsilon _ { i t }
 $$
-Where $i$ indexes municipalities and $t$ indexes years, $\mathrm{SubsidenceRisk}_{it}$ denotes the recoded subsidence-risk measure. $\mathrm{Drought}_{it}$ is the selected drought indicator, $\mu_i$ are municipality fixed effects, and $\lambda_{i}$ are year fixed effects. Standard errors are clustered at the municipality level to account for serial correlation and heteroskedasticity within municipalities over time.
+where $i$ indexes municipalities and $t$ indexes years, $\mathrm{SubsidenceRisk}_{it}$ denotes the recoded subsidence-risk measure. $\mathrm{Drought}_{it}$ is the selected drought indicator, $\mu_i$ are municipality fixed effects, and $\lambda_{t}$ are year fixed effects. Standard errors are clustered at the municipality level to account for serial correlation and heteroskedasticity within municipalities over time.
 
 Because drought is multidimensional as informed in Chapter~\ref{lit:measuring_drought}, alternative drought indicators including precipitation-based indicators, water-balance-based indicators, soil-moisture-based indicators, and direct soil-moisture measures are compared using fixed-effects models with the same dependent variable and sample structure. The purpose of this comparison is to select a baseline indicator that is both theoretically relevant and empirically informative for observed subsidence risk.
 
@@ -814,7 +814,7 @@ The relevant parameter is the interaction between drought stress and clay conten
 where $\mathrm{Clay}_i$ denotes municipality-level mean clay content. The terms $\mu_i$ and $\lambda_t$ denote municipality and year fixed effects, respectively. The coefficient $\beta_2$ measures whether the within-municipality association between drought and subsidence differs systematically across municipalities with different clay content. A positive $\beta_2$ would indicate that the drought--subsidence relationship is stronger in more clay-rich municipalities.
 
 \section{Stage 2: Observed subsidence and property prices}
-
+\label{sec:stage2}
 \subsection{Baseline capitalization model}
 
 The second empirical stage examines whether observed subsidence risk is reflected in residential property prices during the 2016--2023 overlap period.
@@ -824,7 +824,7 @@ The baseline capitalization model is:
 $$
 \log\left(\mathrm{Price}_{it}\right)=\alpha+\beta \mathrm{SubsidenceRisk}_{it}+\delta \mathrm{ShareOld}_{it}+\mu_i+\lambda_t+\epsilon_{it}
 $$
-where $\log{\left(\mathrm{Price}_{it}\right)}$ denotes the log median residential house price in municipality $i$ and year $t$, $\mathrm{SubsidenceRisk}_{it}$ denotes observed subsidence risk, $\mathrm{ShareOld}_{it}$  is time-varying housing-stock control, which is the share of buildings constructed before 1981, and $\mu_i$ and $\lambda_t$ again represent municipality and year fixed effects.
+where $\log{\left(\mathrm{Price}_{it}\right)}$ denotes the log median residential house price in municipality $i$ and year $t$, $\mathrm{SubsidenceRisk}_{it}$ denotes observed subsidence risk, $\mathrm{ShareOld}_{it}$  is a time-varying housing-stock control, which is the share of buildings constructed before 1981, and $\mu_i$ and $\lambda_t$ again represent municipality and year fixed effects.
 
 The coefficient $\beta$ measures whether within-municipality increases in observed subsidence risk are associated with changes in local house prices over time. Since the dependent variable is in logs, the coefficient can be interpreted approximately as the percentage change in median house prices associated with a one-unit increase in subsidence risk, measured in millimetres per year.
 
@@ -833,7 +833,7 @@ The coefficient $\beta$ measures whether within-municipality increases in observ
 The full-sample model estimates an average relationship across all Belgian municipalities. However, this average may be weak if price capitalization is concentrated only in municipalities where subsidence is more persistent, visible, or locally recognized. Small or diffuse subsidence signals may not be sufficiently salient to affect local housing prices. For this reason, the analysis estimates additional specifications on municipalities that already exhibit downward ground movement and then tests whether the price-subsidence relationship differs in predefined hotspot areas.
 
 The hotspot interaction models are estimated on the exposed sample, defined as municipality-year observations with positive recoded subsidence risk \((\mathrm{SubsidenceRisk}_{it}>0)\). 
-Within this sample, the centered variable is defined as
+Within this sample, the variable is centered so that the coefficient on subsidence risk is interpreted relative to the average level of subsidence risk in the exposed sample: 
 \[
 \mathrm{SubsidenceRisk}^{c}_{it}
 =
@@ -842,10 +842,6 @@ Within this sample, the centered variable is defined as
 \overline{\mathrm{SubsidenceRisk}},
 \]
 where the mean is calculated within the exposed sample.
-
-The exposed sample consists of municipality-year observations with positive subsidence risk.\footnote{$\mathrm{SubsidenceRisk}_{it}>0$.} Within this exposed sample, the annual subsidence-risk variable is mean-centered,
-\footnote{$\mathrm{SubsidenceRisk}_{it}^{c}=\mathrm{SubsidenceRisk}_{it}-\overline{\mathrm{SubsidenceRisk}}$, where the mean is calculated within the exposed sample.}
-so that the coefficient on subsidence risk is interpreted relative to the average level of subsidence risk in the exposed sample.
 
 The purpose of the hotspot interaction is to test whether the house-price gradient with respect to subsidence risk differs between municipalities located in known subsidence-prone areas and other exposed municipalities. The hotspot interaction model is specified as:
 $$
@@ -1440,7 +1436,7 @@ This suggests that temporal dynamics are present, but that spatial heterogeneity
     \footnotesize
     \justifying
     \setlength{\parindent}{0pt}
-    \textit{Note.} \textcopyright{}EuroGeographics for the administrative boundaries. The maps report repeated subsidence-hotspot occurrence as defined in Section~\ref{sec:hotspot_definitions}. Panel (a) classifies municipalities by the persistence of annual signed ground motion at or below \(-1.5\) mm/year over 2016--2023. Panel (b) classifies municipalities by their mean signed ground motion over the same period. The thresholds are defined in Section~\ref{sec:hotspot_definitions}. Darker shades indicate more persistent or more severe subsidence hotspots.
+    \textit{Note.} \textcopyright{} EuroGeographics for the administrative boundaries. The maps report repeated subsidence-hotspot occurrence as defined in Section~\ref{sec:hotspot_definitions}. Panel (a) classifies municipalities by the persistence of annual signed ground motion at or below \(-1.5\) mm/year over 2016--2023. Panel (b) classifies municipalities by their mean signed ground motion over the same period. The thresholds are defined in Section~\ref{sec:hotspot_definitions}. Darker shades indicate more persistent or more severe subsidence hotspots.
     \end{minipage}
 \end{figure}
 
@@ -1896,9 +1892,7 @@ Full-sample benchmark regressions reported in Appendix Table~\ref{tab:fe_appendi
 
 The weak full-sample result suggests that capitalization, if present, is unlikely to appear as a uniform national-average effect. Since subsidence risk is spatially uneven and may be more salient in certain exposed areas, the analysis next focuses on exposed municipality-years and hotspot heterogeneity. 
 
-The hotspot interaction models are estimated on the exposed sample, defined as municipality-year observations with positive recoded subsidence risk \((\mathrm{SubsidenceRisk}_{it}>0)\). 
-Within this sample, the centered variable is defined as \(\mathrm{SubsidenceRisk}^{c}_{it}=\mathrm{SubsidenceRisk}_{it}-\overline{\mathrm{SubsidenceRisk}}\), where the mean is calculated within the exposed sample.
-
+The models use the exposed sample and the centered subsidence-risk variable \(\mathrm{SubsidenceRisk}_{it}^{c}\) defined in Section~\ref{sec:stage2}.
 The hotspot interaction model is specified as:
 $$
 \begin{aligned}
@@ -2459,11 +2453,15 @@ Municipalities & 551 & 551 & 551 & 551 \\
 \bottomrule
 \end{tabular}
 }
-\begin{flushleft}
-\footnotesize
-Note. The dependent variable is the logarithm of the municipal median house price. Column (1) uses a threshold-based high-subsidence indicator, equal to one for municipality-year observations with subsidence risk of at least 3 mm. Column (2) uses the continuous annual subsidence-risk measure in millimetres. Column (3) repeats the threshold-based specification while adding municipality-specific linear trends. Column (4) repeats the threshold-based specification while adding drought-related controls. Subsidence risk is the recoded EGMS ground-motion measure, where larger values indicate stronger downward movement. All specifications include municipality and year fixed effects. Standard errors are clustered at the municipality level and reported in parentheses. Significance levels: * \(p<0.10\), ** \(p<0.05\), *** \(p<0.01\).
 
-\end{flushleft}
+\bigskip
+\noindent
+\begin{minipage}{\textwidth}
+\footnotesize
+\justifying
+\setlength{\parindent}{0pt}
+\textit{Note.} The dependent variable is the logarithm of the municipal median house price. Column (1) uses a threshold-based high-subsidence indicator, equal to one for municipality-year observations with subsidence risk of at least 3 mm. Column (2) uses the continuous annual subsidence-risk measure in millimetres. Column (3) repeats the threshold-based specification while adding municipality-specific linear trends. Column (4) repeats the threshold-based specification while adding drought-related controls. Subsidence risk is the recoded EGMS ground-motion measure, where larger values indicate stronger downward movement. All specifications include municipality and year fixed effects. Standard errors are clustered at the municipality level and reported in parentheses. Significance levels: * \(p<0.10\), ** \(p<0.05\), *** \(p<0.01\).
+\end{minipage}
 \end{table}
 
 \begin{table}[htbp]
