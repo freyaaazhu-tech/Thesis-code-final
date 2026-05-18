@@ -26,3 +26,46 @@ data_final/
 .DS_Store
 outputs/
 .idea/
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Build output
+build/
+main.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env/
+
+# Large thesis data
+data_raw/
+data_processed/
+data_clean/
+*.tif
+*.tiff
+*.nc
+*.grib
+*.gpkg
